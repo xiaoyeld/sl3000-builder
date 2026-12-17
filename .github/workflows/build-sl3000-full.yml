@@ -148,17 +148,32 @@ jobs:
           echo "=== 源码自带 package/mtk ==="
           ls -la package/mtk/drivers/
 
-      - name: 更新并安装 feeds
+          - name: 更新并安装 feeds（Nikki）
         run: |
           cd "$SOURCE_DIR"
+
+          bash ../scripts/add-nikki-docker.sh feeds
+
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+          bash ../scripts/add-nikki-docker.sh menu
       - name: 应用配置并 defconfig
         run: |
           cd "$SOURCE_DIR"
           cp ../config/sl3000-closed.config .config
+
+          bash ../scripts/add-nikki-docker.sh config
+
           make defconfig
+
+          echo "=== 检查 Nikki 和 Docker ==="
+          for pkg in nikki luci-app-nikki docker dockerd luci-app-dockerman; do
+            if ! grep -Fxq "CONFIG_PACKAGE_${pkg}=y" .config; then
+              echo "::error::软件包未启用: $pkg"
+              exit 1
+            fi
+          done
 
           if ! grep -q "^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_sl_3000-emmc=y" .config; then
             echo "::error::sl_3000-emmc 设备未在 .config 中生效！"
