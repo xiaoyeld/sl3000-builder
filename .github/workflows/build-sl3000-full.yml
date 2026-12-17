@@ -159,7 +159,7 @@ jobs:
 
           bash ../scripts/add-nikki-docker.sh menu
       - name: 应用配置并 defconfig
-      run: |
+        run: |
           cd "$SOURCE_DIR"
           
           cp ../config/sl3000-closed.config .config
