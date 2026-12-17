@@ -149,15 +149,12 @@ jobs:
           ls -la package/mtk/drivers/
 
           - name: 更新并安装 feeds（Nikki）
-        run: |
-          cd "$SOURCE_DIR"
-
-          bash ../scripts/add-nikki-docker.sh feeds
-
-          ./scripts/feeds update -a
-          ./scripts/feeds install -a
-
-          bash ../scripts/add-nikki-docker.sh menu
+         run: |
+            cd "$SOURCE_DIR"
+             bash ../scripts/add-nikki-docker.sh feeds
+                 ./scripts/feeds update -a
+                ./scripts/feeds install -a
+                 bash ../scripts/add-nikki-docker.sh menu
       - name: 应用配置并 defconfig
         run: |
           cd "$SOURCE_DIR"
